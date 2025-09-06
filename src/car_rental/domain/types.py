@@ -47,7 +47,6 @@ class Car(BaseModel):
         """
         Validates the license plate format for Ecuador (e.g., PBA-1234).
         """
-        # Common format is 3 letters followed by a hyphen and 4 digits.
         ecuadorian_plate_regex = r"^[A-Z]{3}-\d{4}$"
         if not re.match(ecuadorian_plate_regex, value):
             raise ValueError("Invalid license plate format. Expected format: ABC-1234")
@@ -73,3 +72,12 @@ class Rental(BaseModel):
         if "start_date" in values.data and value <= values.data["start_date"]:
             raise ValueError("End date must be after start date")
         return value
+
+
+class Maintenance(BaseModel):
+    """Represents a maintenance record for a car."""
+
+    id: int | None = None
+    car_id: int
+    date: date
+    details: str

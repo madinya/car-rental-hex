@@ -1,19 +1,9 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
 
-
-# Forward declaration to avoid circular imports
-# We will define these models in the next epic.
-class Car: ...
-
-
-class Customer: ...
-
-
-class Rental: ...
-
-
-class Maintenance: ...
+# Import the concrete Pydantic models from our new central types module.
+# This removes the need for placeholder classes and resolves the type mismatch.
+from car_rental.domain.types import Car, Customer, Maintenance, Rental
 
 
 class CarRepositoryPort(ABC):

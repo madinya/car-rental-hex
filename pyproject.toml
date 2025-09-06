@@ -10,7 +10,7 @@ packages = [{include = "car_rental", from = "src"}]
 python = "^3.12"
 fastapi = "^0.111.0"
 uvicorn = {extras = ["standard"], version = "^0.29.0"}
-pydantic = "^2.7.1"
+pydantic = {version = "^2.7.1", extras = ["mypy"]}
 pydantic-settings = "^2.2.1"
 dependency-injector = "^4.41.0"
 sqlalchemy = {extras = ["asyncio"], version = "^2.0.30"}
@@ -52,6 +52,8 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -61,3 +63,4 @@ python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 ignore_missing_imports = true
+plugins = ["pydantic.mypy"]

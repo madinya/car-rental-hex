@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import pytest
 from pydantic import ValidationError
 
-from car_rental.domain.models import Car, Customer, Rental
+from car_rental.domain.types import Car, Customer, Rental
 
 
 class TestCarModel:

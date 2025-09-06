@@ -38,6 +38,8 @@ lint:
 	@echo ">> Running linter and formatter..."
 	@poetry run ruff check . --fix
 	@poetry run ruff format .
+	@poetry run mypy .
+
 
 test:
 	@echo ">> Running tests with coverage..."

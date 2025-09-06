@@ -2,7 +2,7 @@ fileignoreconfig:
 - filename: src/car_rental/infrastructure/settings.py
   checksum: 70eb0342f5f4c7b1aa5497cd76849af64e145a5633b1464133640068fd4616ba
 - filename: poetry.lock
-  checksum: d2b833b31e5f3de3bb03998bd551f102da43b8b4282da8ffabb59b60c03e2722
+  checksum: c85bc12874ace0d682fbffa7c5051823777e1d603af3b947adcf85f717aff4d8
 - filename: .github/workflows/ci.yml
   checksum: 2afd3bab5a467bfd548281f1c40414fd5227ce7cd8a6d8820d1f94783d09b2cb
 version: "1.0"
