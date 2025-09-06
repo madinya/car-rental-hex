@@ -1,0 +1,4 @@
+fileignoreconfig:
+  - filename: poetry.lock
+    checksum: 7277572fa957896a2570cab485af2fa7682c4e181c52e48ab4e90471dbe18949
+version: "1.0"
