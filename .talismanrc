@@ -1,4 +1,6 @@
 fileignoreconfig:
-  - filename: poetry.lock
-    checksum: 7277572fa957896a2570cab485af2fa7682c4e181c52e48ab4e90471dbe18949
+- filename: .env.sample
+  checksum: 6a14464ccfb68fb936aa075710ae5b7954a5fed9604fc2a5f0b10d9e7b6df9b0
+- filename: poetry.lock
+  checksum: 4d5e19b826fb7afd9501d715b6aebd1509d54af5a34cf177077baf6cfd5251c1
 version: "1.0"

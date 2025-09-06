@@ -1,12 +1,9 @@
-[project]
+[tool.poetry]
 name = "car-rental-hex"
 version = "0.1.0"
 description = "A car rental application using Hexagonal Architecture."
-authors = [
-    {name = "Roberto Madinyá",email = "roberto.madinya@thoughtworks.com"}
-]
+authors = ["Roberto Madinyá <roberto.madinya@thoughtworks.com>"]
 readme = "README.md"
-
 
 [tool.poetry.dependencies]
 python = "^3.12"

@@ -3134,4 +3134,4 @@ mongodb = ["motor"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.12"
-content-hash = "ce75ebf7156ce9061cab9749b2ace1c63bce2c8ec4d9d623bac19fd918a2c833"
+content-hash = "1f864b2915009d9ad0606125b0f1d79c3bacea44ee4ded91db162f9ae14434dc"
