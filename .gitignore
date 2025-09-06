@@ -52,3 +52,5 @@ htmlcov/
 # Local binaries
 .bin/
 volume/
+
+b.sh
