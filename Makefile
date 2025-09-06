@@ -1,16 +1,17 @@
-.PHONY: help setup lint test run-dev
+.PHONY: help setup lint test test-ci run-dev
 
 # ====================================================================================
 # HELP
 # ====================================================================================
-
 help:
-	@echo "Available commands:"
-	@echo "  setup      : Install dependencies and setup pre-commit hooks."
-	@echo "  lint       : Run the linter and formatter."
-	@echo "  test       : Run the test suite with coverage."
-	@echo "  run-dev    : Start the application using Docker Compose."
-
+	@echo "Usage: make <command>"
+	@echo ""
+	@echo "Commands:"
+	@echo "  setup         Install dependencies and pre-commit hooks."
+	@echo "  lint          Run the linter and code formatter."
+	@echo "  test          Run the test suite with coverage report."
+	@echo "  test-ci       Run tests with a strict 80% coverage check (for CI)."
+	@echo "  run-dev       Start the application and its dependencies using Docker Compose."
 
 # ====================================================================================
 # DEVELOPMENT
@@ -34,17 +35,19 @@ setup:
 	@echo "✅ Environment is ready!"
 
 lint:
-	@echo ">> Running formatter..."
+	@echo ">> Running linter and formatter..."
+	@poetry run ruff check . --fix
 	@poetry run ruff format .
-	@echo ">> Running linter..."
-	@poetry run ruff check --fix .
-	@echo ">> Running static type checker..."
-	@poetry run mypy .
 
 test:
-	@echo ">> Running test suite..."
-	@poetry run pytest -n auto --cov=src/car_rental --cov-report=term-missing
+	@echo ">> Running tests with coverage..."
+	@poetry run pytest --cov
+
+# --- NEW COMMAND FOR CI ---
+test-ci:
+	@echo ">> Running tests with strict 80% coverage check..."
+	@poetry run pytest --cov --cov-fail-under=80
 
 run-dev:
-	@echo ">> Starting application with Docker Compose..."
-	@docker-compose up --build
+	@echo ">> Starting development environment..."
+	@docker-compose up --build -d

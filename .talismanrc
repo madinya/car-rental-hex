@@ -1,6 +1,8 @@
 fileignoreconfig:
-- filename: .env.sample
-  checksum: 6a14464ccfb68fb936aa075710ae5b7954a5fed9604fc2a5f0b10d9e7b6df9b0
+- filename: src/car_rental/infrastructure/settings.py
+  checksum: 70eb0342f5f4c7b1aa5497cd76849af64e145a5633b1464133640068fd4616ba
 - filename: poetry.lock
-  checksum: 4d5e19b826fb7afd9501d715b6aebd1509d54af5a34cf177077baf6cfd5251c1
+  checksum: d2b833b31e5f3de3bb03998bd551f102da43b8b4282da8ffabb59b60c03e2722
+- filename: .github/workflows/ci.yml
+  checksum: 2afd3bab5a467bfd548281f1c40414fd5227ce7cd8a6d8820d1f94783d09b2cb
 version: "1.0"
