@@ -25,12 +25,10 @@ def setup_logging():
     ]
 
     if settings.app_env != "prd":
-        # Human-readable logs for development
         processors = shared_processors + [
             structlog.dev.ConsoleRenderer(colors=True),
         ]
     else:
-        # JSON logs for production
         processors = shared_processors + [
             structlog.processors.dict_tracebacks,
             structlog.processors.JSONRenderer(),
@@ -43,5 +41,4 @@ def setup_logging():
         processors=processors,
     )
 
-    # Set the root logger level. You can make this configurable.
     logging.basicConfig(level=logging.INFO, stream=sys.stdout)

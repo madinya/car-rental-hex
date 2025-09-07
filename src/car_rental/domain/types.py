@@ -81,3 +81,9 @@ class Maintenance(BaseModel):
     car_id: int
     date: date
     details: str
+
+
+class BackgroundCheckResult(BaseModel):
+    customer_id: int
+    status: str  # e.g., "approved", "rejected"
+    report_details: str

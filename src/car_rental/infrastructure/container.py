@@ -1,9 +1,11 @@
 from dependency_injector import containers, providers
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
+from car_rental.adapters.api.background_check import HttpBackgroundCheckAdapter
 from car_rental.adapters.db.sqlalchemy_mappers import start_mappers
 from car_rental.adapters.db.sqlalchemy_repositories import SqlAlchemyUnitOfWork
 from car_rental.adapters.memory.repositories import InMemoryUnitOfWork
+from car_rental.application.ports.external_services import BackgroundCheckPort
 from car_rental.application.ports.unit_of_work import (
     IMaintenanceUnitOfWork,
     IRentalUnitOfWork,
@@ -43,8 +45,14 @@ class AppContainer(containers.DeclarativeContainer):
 
     # --- Use Case Provider with Type Annotation ---
     rent_car_use_case: providers.Provider[RentCarUseCase] = providers.Factory(
-        RentCarUseCase,
-        uow=rental_uow,
+        RentCarUseCase, uow=rental_uow
+    )
+
+    # --- External Service Provider ---
+    background_check_service: providers.Provider[BackgroundCheckPort] = providers.Factory(
+        HttpBackgroundCheckAdapter,
+        base_url=config.background_check_api_url,
+        api_key=config.background_check_api_key,
     )
 
     wiring_config = containers.WiringConfiguration(
