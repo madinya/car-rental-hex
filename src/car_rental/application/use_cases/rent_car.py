@@ -37,7 +37,6 @@ class RentCarUseCase:
         :raises CarAlreadyRentedException: if the car is not available.
         """
         async with self._uow:
-            # 1. Fetch customer and car from the repository
             customer = await self._uow.customers.get_by_id(customer_id)
             if not customer:
                 raise CustomerNotFoundException(customer_id)
@@ -46,15 +45,12 @@ class RentCarUseCase:
             if not car:
                 raise CarNotFoundException(car_id)
 
-            # 2. Check business rules
             if car.status != CarStatus.AVAILABLE:
                 raise CarAlreadyRentedException(car_id)
 
-            # 3. Update car status
             car.status = CarStatus.RENTED
             await self._uow.cars.update(car)
 
-            # 4. Create new rental
             new_rental = Rental(
                 car_id=car_id,
                 customer_id=customer_id,
@@ -63,7 +59,6 @@ class RentCarUseCase:
             )
             created_rental = await self._uow.rentals.add(new_rental)
 
-            # 5. Commit the unit of work
             await self._uow.commit()
 
             return created_rental

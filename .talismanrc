@@ -5,4 +5,12 @@ fileignoreconfig:
   checksum: c85bc12874ace0d682fbffa7c5051823777e1d603af3b947adcf85f717aff4d8
 - filename: .github/workflows/ci.yml
   checksum: 2afd3bab5a467bfd548281f1c40414fd5227ce7cd8a6d8820d1f94783d09b2cb
+- filename: alembic/env.py
+  checksum: e81106a436261a773f39e6037e43a53e8f8a006a951f2d2295bc86e8bd4372bc
+- filename: src/car_rental/adapters/db/sqlalchemy_mappers.py
+  checksum: 3bc92e6d74e3cdf5f9f10336cbef266fdd5424bfecd9170251ba4c872ef2d6d8
+- filename: src/car_rental/adapters/db/sqlalchemy_repositories.py
+  checksum: dde9d3a219ae83f76aaab667450fd215c9b481955977139b549b711ea45b3a3d
+- filename: alembic.ini
+  checksum: 3c635dc212162ca1f98329c4af994b54e2808397d0878edcacea20b16235eb1e
 version: "1.0"

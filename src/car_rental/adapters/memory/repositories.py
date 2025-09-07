@@ -10,14 +10,13 @@ from car_rental.domain.types import Car, Customer, Rental
 
 
 class InMemoryCarRepository(CarRepositoryPort):
-    def __init__(self):
+    def __init__(self) -> None:
         self._cars: Dict[int, Car] = {}
 
     async def get_by_id(self, car_id: int) -> Optional[Car]:
         return self._cars.get(car_id)
 
     async def add(self, car: Car) -> Car:
-        # In a real DB, the ID would be auto-generated. We simulate that.
         if car.id is None:
             car.id = len(self._cars) + 1
         self._cars[car.id] = car
@@ -34,7 +33,7 @@ class InMemoryCarRepository(CarRepositoryPort):
 
 
 class InMemoryCustomerRepository(CustomerRepositoryPort):
-    def __init__(self):
+    def __init__(self) -> None:
         self._customers: Dict[int, Customer] = {}
 
     async def get_by_id(self, customer_id: int) -> Optional[Customer]:
@@ -48,7 +47,7 @@ class InMemoryCustomerRepository(CustomerRepositoryPort):
 
 
 class InMemoryRentalRepository(RentalRepositoryPort):
-    def __init__(self):
+    def __init__(self) -> None:
         self._rentals: Dict[int, Rental] = {}
 
     async def get_by_id(self, rental_id: int) -> Optional[Rental]:
@@ -62,7 +61,7 @@ class InMemoryRentalRepository(RentalRepositoryPort):
 
 
 class InMemoryUnitOfWork(IRentalUnitOfWork):
-    def __init__(self):
+    def __init__(self) -> None:
         self.cars = InMemoryCarRepository()
         self.customers = InMemoryCustomerRepository()
         self.rentals = InMemoryRentalRepository()

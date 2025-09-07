@@ -6,8 +6,6 @@ from fastapi.responses import JSONResponse
 
 from car_rental.adapters.exceptions import InfrastructureException
 from car_rental.domain.exceptions import ApplicationException, NotFoundException
-
-# --- NEW IMPORTS ---
 from car_rental.infrastructure.api.routers import rentals
 from car_rental.infrastructure.container import AppContainer
 from car_rental.infrastructure.logging_config import setup_logging
@@ -15,9 +13,7 @@ from car_rental.infrastructure.logging_config import setup_logging
 setup_logging()
 logger = structlog.get_logger(__name__)
 
-# --- Create and wire the DI container ---
 container = AppContainer()
-# Wire the container to the modules that need injection
 container.wire(modules=[rentals])
 
 
@@ -36,11 +32,9 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# --- Include the new router ---
 app.include_router(rentals.router, prefix="/v1/rentals", tags=["Rentals"])
 
 
-# --- Centralized Exception Handlers ---
 @app.exception_handler(NotFoundException)
 async def not_found_exception_handler(request: Request, exc: NotFoundException):
     return JSONResponse(
@@ -68,7 +62,6 @@ async def infrastructure_exception_handler(
     )
 
 
-# --- API Endpoints ---
 @app.get("/", tags=["Root"])
 async def get_app_description():
     return {

@@ -54,3 +54,4 @@ htmlcov/
 volume/
 
 b.sh
+.venv/

@@ -1,21 +1,18 @@
-.PHONY: help setup lint test test-ci run-dev
+.PHONY: help setup lint test test-ci run-dev migrate downgrade
 
-# ====================================================================================
-# HELP
-# ====================================================================================
 help:
 	@echo "Usage: make <command>"
 	@echo ""
 	@echo "Commands:"
 	@echo "  setup         Install dependencies and pre-commit hooks."
-	@echo "  lint          Run the linter and code formatter."
+	@echo "  lint          Run the linter, formatter, and type checker."
 	@echo "  test          Run the test suite with coverage report."
 	@echo "  test-ci       Run tests with a strict 80% coverage check (for CI)."
 	@echo "  run-dev       Start the application and its dependencies using Docker Compose."
+	@echo "  migrate       Run database migrations against the Docker database."
+	@echo "  downgrade     Revert all database migrations."
 
-# ====================================================================================
-# DEVELOPMENT
-# ====================================================================================
+
 
 setup:
 	@echo ">> Installing dependencies with Poetry..."
@@ -35,17 +32,15 @@ setup:
 	@echo "✅ Environment is ready!"
 
 lint:
-	@echo ">> Running linter and formatter..."
+	@echo ">> Running linter, formatter, and type checker..."
 	@poetry run ruff check . --fix
 	@poetry run ruff format .
 	@poetry run mypy .
-
 
 test:
 	@echo ">> Running tests with coverage..."
 	@poetry run pytest --cov
 
-# --- NEW COMMAND FOR CI ---
 test-ci:
 	@echo ">> Running tests with strict 80% coverage check..."
 	@poetry run pytest --cov --cov-fail-under=80
@@ -53,3 +48,11 @@ test-ci:
 run-dev:
 	@echo ">> Starting development environment..."
 	@docker-compose up --build -d
+
+migrate:
+	@echo ">> Running database migrations..."
+	@docker-compose exec app /usr/local/bin/poetry run alembic upgrade head
+
+downgrade:
+	@echo ">> Reverting all database migrations..."
+	@docker-compose exec app /usr/local/bin/poetry run alembic downgrade base

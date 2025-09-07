@@ -4,12 +4,12 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./src:/app
+      - ./src:/app/src
     env_file:
       - .env
     depends_on:
       - db
-    command: ["uvicorn", "car_rental.infrastructure.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    command: ["/app/.venv/bin/uvicorn", "car_rental.infrastructure.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
 
   db:
     image: postgres:16-alpine
@@ -21,7 +21,6 @@ services:
       - "5432:5432"
 
   # --- Optional Services (Placeholders) ---
-
   # mongo:
   #   image: mongo:7.0
   #   ports:

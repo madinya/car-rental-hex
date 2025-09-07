@@ -17,13 +17,9 @@ from car_rental.domain.exceptions import (
 )
 from car_rental.domain.types import Car, CarStatus, Customer, Rental
 
-# --- Fakes for Testing ---
-# These are in-memory implementations of our ports to test the use case in isolation.
-
 
 class FakeCarRepository(CarRepositoryPort):
-    def __init__(self, cars: List[Car]):
-        # The fix is here: only add cars that have a non-None ID.
+    def __init__(self, cars: List[Car]) -> None:
         self._cars: Dict[int, Car] = {car.id: car for car in cars if car.id is not None}
 
     async def get_by_id(self, car_id: int) -> Optional[Car]:
@@ -43,8 +39,7 @@ class FakeCarRepository(CarRepositoryPort):
 
 
 class FakeCustomerRepository(CustomerRepositoryPort):
-    def __init__(self, customers: List[Customer]):
-        # The fix is here: only add customers that have a non-None ID.
+    def __init__(self, customers: List[Customer]) -> None:
         self._customers: Dict[int, Customer] = {
             c.id: c for c in customers if c.id is not None
         }
@@ -57,7 +52,7 @@ class FakeCustomerRepository(CustomerRepositoryPort):
 
 
 class FakeRentalRepository(RentalRepositoryPort):
-    def __init__(self):
+    def __init__(self) -> None:
         self._rentals: Dict[int, Rental] = {}
         self._next_id = 1
 
@@ -72,7 +67,7 @@ class FakeRentalRepository(RentalRepositoryPort):
 
 
 class FakeRentalUnitOfWork(IRentalUnitOfWork):
-    def __init__(self, cars: List[Car], customers: List[Customer]):
+    def __init__(self, cars: List[Car], customers: List[Customer]) -> None:
         self.cars = FakeCarRepository(cars)
         self.customers = FakeCustomerRepository(customers)
         self.rentals = FakeRentalRepository()
@@ -87,7 +82,7 @@ class FakeRentalUnitOfWork(IRentalUnitOfWork):
 
 @pytest.mark.asyncio
 class TestRentCarUseCase:
-    def setup_method(self):
+    def setup_method(self) -> None:
         self.available_car = Car(
             id=1,
             license_plate="PBA-1234",
@@ -105,10 +100,7 @@ class TestRentCarUseCase:
             status=CarStatus.RENTED,
         )
         self.customer = Customer(
-            id=1,
-            name="John Doe",
-            email="john.doe@example.com",
-            phone_number="0991234567",
+            id=1, name="John Doe", email="john.doe@example.com", phone_number="0991234567"
         )
 
         self.uow = FakeRentalUnitOfWork(
@@ -132,6 +124,7 @@ class TestRentCarUseCase:
         assert created_rental.car_id == 1
         assert created_rental.customer_id == 1
         updated_car = await self.uow.cars.get_by_id(1)
+        assert updated_car is not None
         assert updated_car.status == CarStatus.RENTED
 
     async def test_rent_car_fails_if_customer_not_found(self):
